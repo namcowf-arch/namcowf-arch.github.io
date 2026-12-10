@@ -66,7 +66,7 @@ nav.querySelectorAll('.nav-link').forEach(link => {
   });
 });
 
-/* 回到顶部：强制滚动，避免 hash 已是 #top 时点击无效 */
+/* 左上角 Logo 返回顶部 */
 function scrollToTop(e) {
   if (e) e.preventDefault();
   history.replaceState(null, '', location.pathname + location.search);
@@ -78,9 +78,6 @@ function scrollToTop(e) {
     if (se && se.scrollTop > 2) window.scrollTo(0, 0);
   }, 450);
 }
-document.querySelectorAll('.back-top').forEach(el => {
-  el.addEventListener('click', scrollToTop);
-});
 document.querySelectorAll('a.logo').forEach(el => {
   el.addEventListener('click', (e) => {
     if (e.target.closest('.avatar-trigger')) return;
