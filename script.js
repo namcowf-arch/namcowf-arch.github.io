@@ -69,8 +69,14 @@ nav.querySelectorAll('.nav-link').forEach(link => {
 /* 回到顶部：强制滚动，避免 hash 已是 #top 时点击无效 */
 function scrollToTop(e) {
   if (e) e.preventDefault();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
   history.replaceState(null, '', location.pathname + location.search);
+  var se = document.scrollingElement || document.documentElement;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  catch (err) { window.scrollTo(0, 0); }
+  // 兜底：部分内嵌预览环境对平滑滚动支持不佳，延迟强制归零
+  setTimeout(function () {
+    if (se && se.scrollTop > 2) window.scrollTo(0, 0);
+  }, 450);
 }
 document.querySelectorAll('.back-top').forEach(el => {
   el.addEventListener('click', scrollToTop);
