@@ -66,6 +66,22 @@ nav.querySelectorAll('.nav-link').forEach(link => {
   });
 });
 
+/* 回到顶部：强制滚动，避免 hash 已是 #top 时点击无效 */
+function scrollToTop(e) {
+  if (e) e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  history.replaceState(null, '', location.pathname + location.search);
+}
+document.querySelectorAll('.back-top').forEach(el => {
+  el.addEventListener('click', scrollToTop);
+});
+document.querySelectorAll('a.logo').forEach(el => {
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('.avatar-trigger')) return;
+    scrollToTop(e);
+  });
+});
+
 /* ============ 渲染作品单元 ============ */
 const unitsContainer = document.getElementById('units');
 const unitNav = document.getElementById('unitNav');
